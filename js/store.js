@@ -1,22 +1,79 @@
-// 저장소. Firebase 연결 전까지 내 PC(localhost) 시험용만 있고, 실제 주소에서는 null이다.
+// 저장소: Firebase(Firestore + 구글 로그인). 아래 연결 정보는 공개해도 되는 값이고,
+// 누가 무엇을 읽고 쓸 수 있는지는 Firebase에 올린 보안 규칙이 막는다.
+// 글은 board.js가 암호로 바꾼 뒤 넘겨 주므로 여기에는 암호문만 지나간다.
 (() => {
-function localStore() {
-  const K = 'solchi-board-test';
-  const load = () => JSON.parse(localStorage.getItem(K) || '{"keys":null,"index":[],"docs":{}}');
-  const change = f => { const d = load(); f(d); localStorage.setItem(K, JSON.stringify(d)); };
-  return {
-    keys: async () => load().keys,
-    // 일정·표어(공개 내용). 저장한 적이 없으면 null
-    site: () => load().site || null,
-    setSite: async v => change(d => { d.site = v; }),
-    setKeys: async k => change(d => { d.keys = k; }),
-    list: async () => load().index,
-    add: async (row, token, doc) => change(d => { d.index.push(row); d.docs[row.id + '_' + token] = doc; }),
-    get: async (id, token) => load().docs[id + '_' + token] || null,
-    all: async () => Object.entries(load().docs).map(([k, doc]) => ({id: k.split('_')[0], token: k.split('_')[1], doc})),
-    setReply: async (id, token, reply) => change(d => { d.docs[id + '_' + token].reply = reply; d.index.find(r => r.id === id).answered = true; }),
-    remove: async (id, token) => change(d => { delete d.docs[id + '_' + token]; d.index = d.index.filter(r => r.id !== id); })
-  };
-}
-window.STORE = ['localhost', '127.0.0.1'].includes(location.hostname) && window.crypto && crypto.subtle ? localStore() : null;
+const CONFIG = {
+  apiKey: 'AIzaSyBOMnqYOW_u45c6nQQhcvCEI95F6t6Htr4',
+  authDomain: 'solchi-church.firebaseapp.com',
+  projectId: 'solchi-church',
+  appId: '1:588124937274:web:84661a5794d35e6e8ce903'
+};
+const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
+
+// 암호 기능은 https(또는 내 PC)에서만 동작한다.
+if (!(window.crypto && crypto.subtle)) { window.STORE = null; return; }
+
+let db, fs, auth, au, site = null, admin = false;
+const ref = (c, id) => fs.doc(db, c, id);
+const read = async (c, id) => { const s = await fs.getDoc(ref(c, id)); return s.exists() ? s.data() : null; };
+const batch = async f => { const b = fs.writeBatch(db); f(b); await b.commit(); };
+const key = (id, token) => id + '_' + token;
+
+const init = (async () => {
+  const [app, f, a] = await Promise.all(['app', 'firestore', 'auth'].map(n => import(SDK + n + '.js')));
+  fs = f; au = a;
+  const fb = app.initializeApp(CONFIG);
+  db = fs.getFirestore(fb); auth = au.getAuth(fb);
+  // 로그인 상태는 창을 닫으면 끝나게 둔다.
+  await au.setPersistence(auth, au.inMemoryPersistence);
+})();
+// 일정·표어는 첫 화면에 필요하므로 먼저 읽는다. 늦거나 실패하면 기본값으로 보여 준다.
+const loadSite = init.then(() => read('meta', 'site')).then(v => { site = v; }).catch(e => console.warn('일정·표어를 읽지 못함', e));
+const ready = Promise.race([loadSite, new Promise(r => setTimeout(r, 4000))]);
+
+window.STORE = {
+  ready,
+  isReady: () => !!auth,
+  // 목사님(교회 구글 계정)인지는 관리자만 읽을 수 있는 문서를 읽어 보고 판단한다.
+  signIn: async () => {
+    const provider = new au.GoogleAuthProvider();
+    provider.setCustomParameters({prompt: 'select_account'});
+    await au.signInWithPopup(auth, provider);
+    try { await fs.getDoc(ref('meta', 'priv')); }
+    catch (e) { await au.signOut(auth); throw e; }
+    admin = true;
+  },
+  signOut: async () => { admin = false; if (auth) await au.signOut(auth); },
+  keys: async () => {
+    await init;
+    const pub = await read('meta', 'pub');
+    if (!pub) return null;
+    return admin ? {...pub, ...await read('meta', 'priv')} : pub;
+  },
+  setKeys: async k => batch(b => {
+    b.set(ref('meta', 'pub'), {pub: k.pub});
+    b.set(ref('meta', 'priv'), {salt: k.salt, priv: k.priv});
+  }),
+  site: () => site,
+  setSite: async v => { await fs.setDoc(ref('meta', 'site'), v); site = v; },
+  list: async () => { await init; return (await fs.getDocs(fs.collection(db, 'index'))).docs.map(d => d.data()); },
+  add: async (row, token, doc) => batch(b => {
+    b.set(ref('index', row.id), row);
+    b.set(ref('docs', key(row.id, token)), doc);
+  }),
+  get: async (id, token) => read('docs', key(id, token)),
+  all: async () => (await fs.getDocs(fs.collection(db, 'docs'))).docs.map(d => {
+    const [id, token] = d.id.split('_');
+    return {id, token, doc: d.data()};
+  }),
+  setReply: async (id, token, reply) => batch(b => {
+    b.update(ref('docs', key(id, token)), {reply});
+    b.update(ref('index', id), {answered: true});
+  }),
+  remove: async (id, token) => {
+    // 글쓴이는 글의 토큰(비밀번호에서 나온 값)을 먼저 남겨야 목록에서도 지울 수 있다.
+    if (!admin) await fs.setDoc(ref('del', id), {k: token});
+    await batch(b => { b.delete(ref('docs', key(id, token))); b.delete(ref('index', id)); });
+  }
+};
 })();

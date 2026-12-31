@@ -38,7 +38,7 @@
 </div>
 <form id="bForm" class="card" hidden novalidate><h2>상담 글쓰기</h2><p class="desc">이름 없이 쓰셔도 됩니다.</p>
 <label>제목<input id="fTitle" maxlength="60" autocomplete="off"></label>
-<label>내용<textarea id="fBody" rows="7"></textarea></label>
+<label>내용<textarea id="fBody" rows="7" maxlength="4000"></textarea></label>
 <label>연락처 <small>전화나 만남을 원하실 때만</small><input id="fTel" autocomplete="off"></label>
 <label>비밀번호 <small>내 글을 다시 볼 때 씁니다 (6자 이상)</small><input id="fPw" type="password" autocomplete="new-password"></label>
 <p class="desc note">글은 암호로 바꿔 저장합니다. 비밀번호를 잊으면 다시 볼 수 없습니다.</p><p class="err" id="fErr"></p><div class="act"><button type="button" class="btn sub" data-back>취소</button><button class="btn">등록</button></div></form>

@@ -1,5 +1,5 @@
 // 상담 게시판: 글은 브라우저에서 암호로 바꾼 뒤 저장한다.
-// 저장소(store)는 Firebase 연결 전까지 내 PC(localhost) 시험용만 있다. 실제 주소에서는 "준비 중"으로 잠긴다.
+// 저장소(store)는 js/store.js(Firebase). 암호 기능이 없는 접속(http)에서는 "준비 중"으로 잠긴다.
 (() => {
 const $ = i => document.getElementById(i);
 const esc = t => t.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -47,13 +47,16 @@ function draw() {
   const L = rows.filter(r => !filter || (filter === 'done') === r.answered).sort((a, b) => (desc ? b.at - a.at : a.at - b.at));
   $('bRows').innerHTML = L.map(r => '<button class="post" data-id="' + r.id + '">' + LOCK + '<span><b>' + (mine.has(r.id) ? esc(mine.get(r.id).post.title) : '비밀글입니다') + '</b><small>' + r.date + '</small></span><em class="' + (r.answered ? 'done' : '') + '">' + (r.answered ? '답변 완료' : '답변 대기') + '</em></button>').join('');
   $('bEmpty').hidden = L.length > 0;
-  $('bEmpty').textContent = !store ? '상담 게시판은 준비 중입니다.' : rows.length ? '해당하는 글이 없습니다.' : '아직 글이 없습니다.';
+  $('bEmpty').textContent = !store ? '상담 게시판은 준비 중입니다.' : failed ? '글 목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.' : rows.length ? '해당하는 글이 없습니다.' : '아직 글이 없습니다.';
   $('bAdmin').textContent = admin ? '목사님 로그아웃' : '목사님 로그인';
   $('bManage').hidden = !admin;
 }
+let failed = false;
 async function list() {
-  if (store) rows = await store.list();
   draw(); pane('bList');
+  if (!store) return;
+  try { rows = await store.list(); failed = false; } catch (e) { console.error(e); failed = true; }
+  draw();
 }
 // 비밀번호(글쓴이) 또는 목사님 열쇠로 글을 푼다. K는 그 글만의 열쇠.
 async function unlock(id, token, doc, raw) {
@@ -122,7 +125,12 @@ $('bRows').onclick = e => {
   }});
 };
 $('bAdmin').onclick = async () => {
-  if (admin) { admin = null; mine = new Map(); return list(); }
+  if (admin) { admin = null; mine = new Map(); await store.signOut(); return list(); }
+  const fail = msg => dialog({title: '목사님 로그인', msg, ok: '확인', fn: () => {}});
+  if (!store.isReady()) return fail('아직 연결 중입니다. 잠시 뒤 다시 눌러 주세요.');
+  // 먼저 교회 구글 계정, 그다음 목사님 비밀번호(글을 푸는 열쇠)
+  try { await store.signIn(); }
+  catch (e) { console.warn(e); return fail('교회 구글 계정으로 로그인해야 합니다.'); }
   const keys = await store.keys();
   if (!keys) return dialog({title: '목사님 비밀번호 정하기', msg: ADMIN_PW_MIN + '자 이상으로 두 번 입력해 주세요. 잊으면 지난 글을 볼 수 없습니다.', pw: true, pw2: true, ok: '저장', fn: async (a, b) => {
     if (a.length < ADMIN_PW_MIN) return ADMIN_PW_MIN + '자 이상으로 정해 주세요.';

@@ -15,7 +15,9 @@ function apply() {
 }
 return {get, apply};
 })();
-(() => {
+(async () => {
+window.SITE.apply();
+if (window.STORE) await window.STORE.ready;
 window.SITE.apply();
 const EVENTS = window.SITE.get().events;
 const SHOW_BEFORE_DAYS = 14, KEY = 'solchi-popup-hidden';
