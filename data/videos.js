@@ -1,0 +1,151 @@
+// tools/update_videos.py 가 관리한다. 제목은 손으로 고쳐도 유지된다.
+window.VIDEOS = {
+ "services": [
+  {
+   "id": "BqTsap6yp2E",
+   "date": "26-12-27",
+   "kind": "주일공동예배",
+   "title": "주님의 선물 : 수고로 누리는 낙",
+   "sub": "요한복음 1:1-14",
+   "bul": "e5ix-LWKCqI"
+  },
+  {
+   "id": "pjlhQ9LFoLM",
+   "date": "26-12-25",
+   "kind": "성탄감사예배",
+   "title": "성탄 의미 : 말씀이 육신이 되어",
+   "sub": "요한복음 1:1-14",
+   "bul": ""
+  },
+  {
+   "id": "CzQLvYHhdz8",
+   "date": "26-12-20",
+   "kind": "주일공동예배",
+   "title": "순종 : 말씀대로 내게",
+   "sub": "누가복음 1:26-38",
+   "bul": "HntnaJMdGYs"
+  },
+  {
+   "id": "7Oi_lkNADuY",
+   "date": "26-12-16",
+   "kind": "수요예배",
+   "title": "성도의 삶",
+   "sub": "데살로니가전서 5:16-24",
+   "bul": ""
+  },
+  {
+   "id": "lBQS_LgQ000",
+   "date": "26-12-13",
+   "kind": "주일공동예배",
+   "title": "감사 : 너희를 향하신 하나님의 뜻",
+   "sub": "데살로니가전서 5:16-24",
+   "bul": "kBPBm3-0_8c"
+  },
+  {
+   "id": "wjj3rkGM_js",
+   "date": "26-12-09",
+   "kind": "수요예배",
+   "title": "예수님과 세례요한",
+   "sub": "마가복음 1:1-8",
+   "bul": ""
+  },
+  {
+   "id": "lV0ZG7PpfX8",
+   "date": "26-12-06",
+   "kind": "주일공동예배",
+   "title": "진정한 회개 : 내 죄를 자복하면",
+   "sub": "마가복음 1:1-8",
+   "bul": "-ioVMJUasjs"
+  },
+  {
+   "id": "MVh_kJiR9jA",
+   "date": "26-12-02",
+   "kind": "수요예배",
+   "title": "깨어있어야 할 이유",
+   "sub": "마가복음 13:24-37",
+   "bul": ""
+  },
+  {
+   "id": "jFhioZtL-60",
+   "date": "26-11-29",
+   "kind": "주일공동예배",
+   "title": "기대 : 깨어있으라",
+   "sub": "마가복음 13:24-37",
+   "bul": ""
+  },
+  {
+   "id": "vULW6VGxFlc",
+   "date": "26-11-25",
+   "kind": "수요예배",
+   "title": "양과 염소의 비유",
+   "sub": "마태복음 25:31-46",
+   "bul": ""
+  },
+  {
+   "id": "XhMJZNUC8L0",
+   "date": "26-11-22",
+   "kind": "주일공동예배",
+   "title": "믿음 : 지극히 작은 자 하나에게",
+   "sub": "마태복음 25:31-46",
+   "bul": ""
+  }
+ ],
+ "songs": [
+  {
+   "id": "ezgm6fImvYs",
+   "title": "내 곁에서 떠나가지 말아요"
+  },
+  {
+   "id": "3XYY7EbzahE",
+   "title": "(최호섭 원곡) 세월이 가면"
+  },
+  {
+   "id": "EHbl0TcKMVk",
+   "title": "당신이 그리워질 때 - 김승기, 이미키 원곡"
+  },
+  {
+   "id": "r-QNQl8wxmI",
+   "title": "산울림의 회상"
+  },
+  {
+   "id": "cwiiLig-6P8",
+   "title": "일기예보의 인형의 꿈"
+  },
+  {
+   "id": "5JJ_OBASy70",
+   "title": "징글벨 (Jingle Bells)"
+  },
+  {
+   "id": "rTioS7cIYZ4",
+   "title": "다음 곡 키는 뭐?"
+  },
+  {
+   "id": "2Q0OTbSO6GY",
+   "title": "못다한 사랑"
+  },
+  {
+   "id": "U956cSu7M_4",
+   "title": "힘내자 친구야!"
+  },
+  {
+   "id": "v9wmQgXRr-Y",
+   "title": "Who? - 바람 (Wind)"
+  },
+  {
+   "id": "HdlBa32tGSM",
+   "title": "걷고 싶다"
+  },
+  {
+   "id": "dDfxt2aM93w",
+   "title": "Who - 빛 바랜 사진 한장(A Faded Photograph)"
+  },
+  {
+   "id": "LmM-FN0bH5c",
+   "title": "꿈꾸던 어른이 되었나요"
+  },
+  {
+   "id": "LFFSnMCAd64",
+   "title": "눈물"
+  }
+ ]
+};

@@ -1,0 +1,6 @@
+backup/
+mockup/
+__pycache__/
+images/banner.jpg
+images/photo-*.svg
+images/profile.svg
