@@ -2,7 +2,7 @@
 // 일정은 SHOW_BEFORE_DAYS 안으로 다가오면 홈에서 뜨고, 그날이 지나면 저절로 사라진다.
 window.SITE = (() => {
 const DEFAULT = {
-  motto: {text: '하나님을 사랑하고 이웃을 내 몸처럼 사랑하는 교회', ref: '누가복음 10:27', year: '2026'},
+  motto: {text: '주 하나님을 사랑하고 네 이웃을 네 자신같이 사랑함을 실천하는 교회', ref: '누가복음 10:27', year: '2027', points: ['마음을 다하여', '목숨을 다하여', '힘과 뜻을 다하여']},
   events: [{date: '2027-01-01', time: '오전 11시 30분', title: '신년감사예배'}]
 };
 const get = () => JSON.parse(JSON.stringify((window.STORE && window.STORE.site()) || DEFAULT));
@@ -12,6 +12,12 @@ function apply() {
   const s = document.createElement('small');
   s.textContent = [m.ref, m.year && m.year + '년 표어'].filter(Boolean).join(' · ');
   p.append(s);
+  if (m.points) {
+    const list = document.createElement('span');
+    list.className = 'pts';
+    m.points.forEach(t => { const i = document.createElement('span'); i.textContent = t; list.append(i, ' '); });
+    p.append(list);
+  }
 }
 return {get, apply};
 })();

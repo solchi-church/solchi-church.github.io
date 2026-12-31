@@ -227,6 +227,8 @@ const saveSite = async v => { await store.setSite(v); window.SITE.apply(); };
 $('mSave').onclick = async () => {
   const motto = {text: $('mText').value.trim(), ref: $('mRef').value.trim(), year: $('mYear').value.trim()};
   if (!motto.text) { $('mErr').textContent = '표어를 입력해 주세요.'; return; }
+  const old = window.SITE.get().motto;
+  if (old.points && old.text === motto.text) motto.points = old.points;   // 문장을 그대로 두면 실천 항목도 남긴다
   await saveSite({...window.SITE.get(), motto}); $('mErr').textContent = '';
   $('mSave').textContent = '저장했습니다'; setTimeout(() => $('mSave').textContent = '표어 저장', 1500);
 };
