@@ -132,6 +132,7 @@ time b{display:block;font-size:1.45rem;line-height:1.2}
 .meta{color:var(--sub);font-size:.9rem}
 .reply{margin-top:22px;background:var(--soft);border-radius:12px;padding:16px}
 #dlg{position:fixed;inset:0;background:#000a;z-index:30;display:flex;align-items:center;justify-content:center;padding:16px}
+.dbox .chk{display:grid;grid-template-columns:20px 1fr;align-items:center;column-gap:8px;margin-top:14px;cursor:pointer}.dbox .chk[hidden]{display:none}.dbox .chk input{width:20px;height:20px;margin:0;padding:0;accent-color:var(--pri)}.dbox .chk small{grid-column:2;color:var(--sub)}
 .dbox{position:relative;width:min(360px,100%);background:var(--bg);border-radius:16px;padding:24px 20px 18px}
 .dx{position:absolute;right:10px;top:8px;width:34px;height:34px;text-align:center}
 

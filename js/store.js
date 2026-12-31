@@ -13,6 +13,9 @@ const SDK = 'https://www.gstatic.com/firebasejs/13.5.1/firebase-';
 // 암호 기능은 https(또는 내 PC)에서만 동작한다.
 if (!(window.crypto && crypto.subtle)) { window.STORE = null; return; }
 
+// '이 기기에서 기억하기'를 고른 기기만 로그인을 남긴다. 그 밖에는 창을 닫으면 끝난다.
+const KEEP = 'solchi-admin-keep';
+const kept = () => { try { return localStorage.getItem(KEEP) === '1'; } catch (e) { return false; } };
 let db, fs, auth, au, site = null, admin = false;
 const ref = (c, id) => fs.doc(db, c, id);
 const read = async (c, id) => { const s = await fs.getDoc(ref(c, id)); return s.exists() ? s.data() : null; };
@@ -23,9 +26,9 @@ const init = (async () => {
   const [app, f, a] = await Promise.all(['app', 'firestore', 'auth'].map(n => import(SDK + n + '.js')));
   fs = f; au = a;
   const fb = app.initializeApp(CONFIG);
-  db = fs.getFirestore(fb); auth = au.getAuth(fb);
-  // 로그인 상태는 창을 닫으면 끝나게 둔다.
-  await au.setPersistence(auth, au.inMemoryPersistence);
+  db = fs.getFirestore(fb);
+  auth = au.initializeAuth(fb, {persistence: kept() ? au.browserLocalPersistence : au.inMemoryPersistence, popupRedirectResolver: au.browserPopupRedirectResolver});
+  await auth.authStateReady();
 })();
 // 일정·표어는 첫 화면에 필요하므로 먼저 읽는다. 늦거나 실패하면 기본값으로 보여 준다.
 const loadSite = init.then(() => read('meta', 'site')).then(v => { site = v; }).catch(e => console.warn('일정·표어를 읽지 못함', e));
@@ -43,7 +46,25 @@ window.STORE = {
     catch (e) { await au.signOut(auth); throw e; }
     admin = true;
   },
-  signOut: async () => { admin = false; if (auth) await au.signOut(auth); },
+  // 기억해 둔 로그인이 아직 쓸 수 있는지
+  resume: async () => {
+    await init;
+    if (!auth.currentUser) return false;
+    try { await fs.getDoc(ref('meta', 'priv')); } catch (e) { return false; }
+    admin = true;
+    return true;
+  },
+  remember: async () => {
+    localStorage.setItem(KEEP, '1');
+    await au.setPersistence(auth, au.browserLocalPersistence);
+  },
+  signOut: async () => {
+    admin = false;
+    try { localStorage.removeItem(KEEP); } catch (e) { /* 저장을 막은 브라우저 */ }
+    if (!auth) return;
+    await au.signOut(auth);
+    await au.setPersistence(auth, au.inMemoryPersistence);
+  },
   keys: async () => {
     await init;
     const pub = await read('meta', 'pub');

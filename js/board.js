@@ -39,6 +39,31 @@ async function openAdminKey(keys, pw) {
 
 const store = window.STORE;
 
+/* ---------- 이 기기에서 기억하기 ---------- */
+// 비밀번호는 저장하지 않는다. 밖으로 꺼낼 수 없는 열쇠(CryptoKey)만 이 브라우저에 둔다.
+function vault(mode, act) {
+  return new Promise((done, fail) => {
+    const o = indexedDB.open('solchi-admin', 1);
+    o.onupgradeneeded = () => o.result.createObjectStore('k');
+    o.onerror = () => fail(o.error);
+    o.onsuccess = () => {
+      const db = o.result, tx = db.transaction('k', mode), q = act(tx.objectStore('k'));
+      tx.oncomplete = () => { db.close(); done(q.result); };
+      tx.onerror = tx.onabort = () => { db.close(); fail(tx.error); };
+    };
+  });
+}
+let saved = null; // 누른 즉시 로그인 창을 띄울 수 있게 미리 읽어 둔다
+vault('readonly', s => s.get('admin')).then(v => { saved = v || null; }).catch(() => {});
+const forget = async () => { saved = null; await vault('readwrite', s => s.delete('admin')).catch(() => {}); };
+async function keepLogin(salt, key) {
+  try {
+    await store.remember();
+    await vault('readwrite', s => s.put({salt, key}, 'admin'));
+    saved = {salt, key};
+  } catch (e) { console.warn('기억하지 못함', e); }
+}
+
 /* ---------- 화면 ---------- */
 let admin = null, filter = '', desc = true, ask = null, rows = [], mine = new Map();
 const today = () => { const d = new Date(), p = n => String(n).padStart(2, '0'); return p(d.getFullYear() % 100) + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()); };
@@ -92,10 +117,11 @@ function view(p) {
   };
 }
 // fn이 문자열을 돌려주면 그 문구를 오류로 보여 주고, 아니면 창을 닫는다.
-function dialog({title, msg, pw, pw2, ok, fn}) {
+function dialog({title, msg, pw, pw2, keep, ok, fn}) {
   ask = fn;
   $('dTitle').textContent = title; $('dMsg').textContent = msg; $('dOk').textContent = ok; $('dErr').textContent = '';
   $('dPw').hidden = !pw; $('dPw2').hidden = !pw2; $('dPw').value = $('dPw2').value = '';
+  $('dKeepRow').hidden = !keep; $('dKeep').checked = false;
   $('dlg').hidden = false;
   if (pw) $('dPw').focus();
 }
@@ -108,7 +134,7 @@ $('dlg').querySelector('form').onsubmit = async e => {
   $('dOk').disabled = true; $('dErr').textContent = '';
   const job = ask;
   try {
-    const err = await job($('dPw').value, $('dPw2').value);
+    const err = await job($('dPw').value, $('dPw2').value, $('dKeep').checked);
     if (ask === job) { if (err) $('dErr').textContent = err; else shut(); }
   } catch (x) { console.error(x); $('dErr').textContent = '처리하지 못했습니다. 다시 시도해 주세요.'; }
   $('dOk').disabled = false;
@@ -125,21 +151,30 @@ $('bRows').onclick = e => {
   }});
 };
 $('bAdmin').onclick = async () => {
-  if (admin) { admin = null; mine = new Map(); await store.signOut(); return list(); }
+  if (admin) { admin = null; mine = new Map(); await forget(); await store.signOut(); return list(); }
   const fail = msg => dialog({title: '목사님 로그인', msg, ok: '확인', fn: () => {}});
   if (!store.isReady()) return fail('아직 연결 중입니다. 잠시 뒤 다시 눌러 주세요.');
+  if (saved) {
+    if (await store.resume()) {
+      const k = await store.keys();
+      if (k && k.salt === saved.salt) { admin = saved.key; await adminLoad(); return list(); }
+    }
+    await forget();
+  }
   // 먼저 교회 구글 계정, 그다음 목사님 비밀번호(글을 푸는 열쇠)
   try { await store.signIn(); }
   catch (e) { console.warn(e); return fail('교회 구글 계정으로 로그인해야 합니다.'); }
   const keys = await store.keys();
-  if (!keys) return dialog({title: '목사님 비밀번호 정하기', msg: ADMIN_PW_MIN + '자 이상으로 두 번 입력해 주세요. 잊으면 지난 글을 볼 수 없습니다.', pw: true, pw2: true, ok: '저장', fn: async (a, b) => {
+  if (!keys) return dialog({title: '목사님 비밀번호 정하기', msg: ADMIN_PW_MIN + '자 이상으로 두 번 입력해 주세요. 잊으면 지난 글을 볼 수 없습니다.', pw: true, pw2: true, keep: true, ok: '저장', fn: async (a, b, keep) => {
     if (a.length < ADMIN_PW_MIN) return ADMIN_PW_MIN + '자 이상으로 정해 주세요.';
     if (a !== b) return '두 비밀번호가 다릅니다.';
     const k = await makeAdminKeys(a); await store.setKeys(k);
-    admin = await openAdminKey(k, a); await adminLoad(); await list();
+    admin = await openAdminKey(k, a); if (keep) await keepLogin(k.salt, admin);
+    await adminLoad(); await list();
   }});
-  dialog({title: '목사님 로그인', msg: '목사님 비밀번호를 입력해 주세요.', pw: true, ok: '로그인', fn: async pw => {
+  dialog({title: '목사님 로그인', msg: '목사님 비밀번호를 입력해 주세요.', pw: true, keep: true, ok: '로그인', fn: async (pw, _, keep) => {
     try { admin = await openAdminKey(keys, pw); } catch (e) { return '비밀번호가 맞지 않습니다.'; }
+    if (keep) await keepLogin(keys.salt, admin);
     await adminLoad(); await list();
   }});
 };
