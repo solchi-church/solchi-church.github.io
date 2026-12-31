@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://solchi.kr/sitemap.xml
