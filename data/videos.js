@@ -2,6 +2,14 @@
 window.VIDEOS = {
  "services": [
   {
+   "id": "cgGu7mkPz_o",
+   "date": "27-01-01",
+   "kind": "신년감사예배",
+   "title": "새생명 : 모든 것이 새로워지는 삶",
+   "sub": "요한계시록 21:1-7",
+   "bul": ""
+  },
+  {
    "id": "BqTsap6yp2E",
    "date": "26-12-27",
    "kind": "주일공동예배",
