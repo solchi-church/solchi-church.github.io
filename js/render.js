@@ -11,7 +11,8 @@ const row = s => '<article class="sm" data-k="' + s.kind + '"><time style="--m:'
 const card = s => '<button class="al" data-v="' + s.id + '"><span><img src="' + thumb(s.id, 'mqdefault') + '" alt="" loading="lazy"><i class="play"></i></span><b>' + esc(s.title) + '</b></button>';
 const put = (id, html) => { document.getElementById(id).innerHTML = html; };
 
-const sundays = services.filter(s => s.kind === '주일공동예배'), top = sundays[0] || services[0];
+// 홈에는 주일예배와 절기 예배(신년·성탄 등)를 보여 준다. 수요예배는 뺀다.
+const mains = services.filter(s => s.kind !== '수요예배'), top = mains[0] || services[0];
 put('heroText', '<span class="tag">이번 주 말씀 · ' + top.date + '</span><h1>' + esc(top.title) + '</h1><p>' + esc(top.sub) + '</p>' +
   '<div class="btns"><button class="btn" data-v="' + top.id + '">말씀 듣기</button>' + (top.bul ? '<button class="btn sub" data-v="' + top.bul + '">주보 보기</button>' : '') + '</div>');
 const shot = document.getElementById('heroShot'), img = shot.querySelector('img');
@@ -20,7 +21,7 @@ shot.dataset.v = top.id;
 img.onload = () => { if (img.naturalWidth <= 120) img.src = thumb(top.id, 'hqdefault'); };
 img.onerror = () => { img.onerror = null; img.src = thumb(top.id, 'hqdefault'); };
 img.src = thumb(top.id, 'maxresdefault');
-put('recentList', sundays.filter(s => s !== top).slice(0, 4).map(row).join(''));
+put('recentList', mains.filter(s => s !== top).slice(0, 4).map(row).join(''));
 put('allList', services.map(row).join(''));
 put('homeSongs', songs.slice(0, 4).map(card).join(''));
 put('allSongs', songs.map(card).join(''));
