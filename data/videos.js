@@ -101,39 +101,48 @@ window.VIDEOS = {
  "songs": [
   {
    "id": "yQs4-QyR3OE",
-   "title": "눈내리는 밤은 언제나!! 그시절 그 추억, 걸어서 하늘까지(손태제 작사, 최규성 작곡,장현철 원곡) | MS Cover"
+   "title": "걸어서 하늘까지 (장현철 원곡)",
+   "cover": true
   },
   {
    "id": "jdp8yg4FEAQ",
-   "title": "사랑하는 사람을 그리워하는 마음으로... | 촛불 켜는 밤 양하영 작사, 이현우 작곡 양하영 원곡 | 당신을 기다리는 마음으로"
+   "title": "촛불 켜는 밤 (양하영 원곡)",
+   "cover": true
   },
   {
    "id": "OK2B7tmLm0g",
-   "title": "밀물처럼 다가온 사랑에 휩쓸린 후에, 사랑의 썰물 김창기 작사, 작곡, 임지훈 원곡 | 조용히 마음이 빠져나가는 저녁 놀 같은 이별의 추억"
+   "title": "사랑의 썰물 (임지훈 원곡)",
+   "cover": true
   },
   {
    "id": "8_KL5sNmt5o",
-   "title": "당신이 내게 다시 돌아온다면... | 그대 내게 다시 노영심작사, 김형석 작곡, 변진섭 원곡 | 잔잔한 그리움"
+   "title": "그대 내게 다시 (변진섭 원곡)",
+   "cover": true
   },
   {
    "id": "ezgm6fImvYs",
-   "title": "내 곁에서 떠나가지 말아요"
+   "title": "내 곁에서 떠나가지 말아요 (빛과 소금 원곡)",
+   "cover": true
   },
   {
    "id": "3XYY7EbzahE",
-   "title": "(최호섭 원곡) 세월이 가면"
+   "title": "세월이 가면 (최호섭 원곡)",
+   "cover": true
   },
   {
    "id": "EHbl0TcKMVk",
-   "title": "당신이 그리워질 때 - 김승기, 이미키 원곡"
+   "title": "당신이 그리워질 때 (김승기·이미키 원곡)",
+   "cover": true
   },
   {
    "id": "r-QNQl8wxmI",
-   "title": "산울림의 회상"
+   "title": "회상 (산울림 원곡)",
+   "cover": true
   },
   {
    "id": "cwiiLig-6P8",
-   "title": "일기예보의 인형의 꿈"
+   "title": "인형의 꿈 (일기예보 원곡)",
+   "cover": true
   },
   {
    "id": "5JJ_OBASy70",
@@ -145,7 +154,8 @@ window.VIDEOS = {
   },
   {
    "id": "2Q0OTbSO6GY",
-   "title": "못다한 사랑"
+   "title": "못다한 사랑",
+   "cover": true
   },
   {
    "id": "U956cSu7M_4",
@@ -157,7 +167,8 @@ window.VIDEOS = {
   },
   {
    "id": "HdlBa32tGSM",
-   "title": "걷고 싶다"
+   "title": "걷고 싶다 (조용필 원곡)",
+   "cover": true
   },
   {
    "id": "dDfxt2aM93w",
@@ -165,11 +176,161 @@ window.VIDEOS = {
   },
   {
    "id": "LmM-FN0bH5c",
-   "title": "꿈꾸던 어른이 되었나요"
+   "title": "꿈꾸던 어른이 되었나요 (머무르 원곡)",
+   "cover": true
   },
   {
    "id": "LFFSnMCAd64",
-   "title": "눈물"
+   "title": "눈물 (조관우 원곡)",
+   "cover": true
+  },
+  {
+   "id": "2h58592UzCg",
+   "title": "암연 (고한우 원곡)",
+   "cover": true
+  },
+  {
+   "id": "_3M6Vq70W7s",
+   "title": "두 사람 (성시경 원곡)",
+   "cover": true
+  },
+  {
+   "id": "rtHWtzDCK14",
+   "title": "혼자만의 겨울 (강수지 원곡)",
+   "cover": true
+  },
+  {
+   "id": "7mfiKLVfTEw",
+   "title": "랄라라"
+  },
+  {
+   "id": "_dFhtt8_yus",
+   "title": "상처"
+  },
+  {
+   "id": "p-nrX-Cy12k",
+   "title": "알 수 없는 너"
+  },
+  {
+   "id": "8pcwXPs2SC4",
+   "title": "내 삶의 무게 (노일상 원곡)",
+   "cover": true
+  },
+  {
+   "id": "qBqaBiKP1ik",
+   "title": "슬픈 언약"
+  },
+  {
+   "id": "51Jtlzti7Ng",
+   "title": "빗속에서"
+  },
+  {
+   "id": "lmEIKYtMnnw",
+   "title": "뻔한 나날"
+  },
+  {
+   "id": "__Tz2cxqZUM",
+   "title": "삶은 계란"
+  },
+  {
+   "id": "_G6Ruqy93iU",
+   "title": "흐르는 강물처럼"
+  },
+  {
+   "id": "GxRVFWG47yE",
+   "title": "아내"
+  },
+  {
+   "id": "E00WNc36Dkk",
+   "title": "이 계절에 생각나는 사람"
+  },
+  {
+   "id": "MKifXVIhiuI",
+   "title": "후회 (노일상 원곡)",
+   "cover": true
+  },
+  {
+   "id": "VctxKzF0pu8",
+   "title": "연서 (戀書)"
+  },
+  {
+   "id": "r1d2bfGdJUk",
+   "title": "그래도 오늘만은 (노일상 원곡)",
+   "cover": true
+  },
+  {
+   "id": "Ul8y91XkKK8",
+   "title": "그대 곁에 (노일상 원곡)",
+   "cover": true
+  },
+  {
+   "id": "iR_s5Kuq4Lk",
+   "title": "Why this song comes to mind on a rainy day"
+  },
+  {
+   "id": "T7bv9ScyDsQ",
+   "title": "나의 Psalms, 나의 노래"
+  },
+  {
+   "id": "p7jU87nLsIg",
+   "title": "그리움에 젖고만 싶다"
+  },
+  {
+   "id": "I6EbWlqLq7U",
+   "title": "삶, 인생"
+  },
+  {
+   "id": "3VmRndtBgNM",
+   "title": "날 사랑해 줘"
+  },
+  {
+   "id": "XCFQZtrtLyI",
+   "title": "날개"
+  },
+  {
+   "id": "_S9wyNea5D4",
+   "title": "흠모 (노일상 원곡)",
+   "cover": true
+  },
+  {
+   "id": "9G9mJO1gX8E",
+   "title": "It's raining"
+  },
+  {
+   "id": "AU3AferDUVw",
+   "title": "삶, 희로애락"
+  },
+  {
+   "id": "b_rwLKQg-Gk",
+   "title": "Kelly - 사라진 계절"
+  },
+  {
+   "id": "OKHx0OOErNE",
+   "title": "Kelly - 남겨진 선율"
+  },
+  {
+   "id": "rcqhTleup24",
+   "title": "Gloomy Farewell (우울한 작별)"
+  },
+  {
+   "id": "I3SFBy0j_cs",
+   "title": "Kelly - 깨어나 보니"
+  },
+  {
+   "id": "9H1Ic28IjwA",
+   "title": "슬픈연가"
+  },
+  {
+   "id": "2fTBUzDx7E0",
+   "title": "삶의 순간"
+  },
+  {
+   "id": "2ae-hDNW8-c",
+   "title": "인연, 연인"
+  },
+  {
+   "id": "1azl2J9Yd2c",
+   "title": "커피 한 잔, 당신이 그리운 날"
   }
  ]
 };

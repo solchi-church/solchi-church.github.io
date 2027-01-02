@@ -21,6 +21,9 @@ SERVICE = re.compile(r"^(\d{4})\.\s*(\d{1,2})\.\s*(\d{1,2})\.\s*솔치교회\s+(
 # "2026년 12월 27일 / ... 솔치교회 주보를 참조하세요"
 BULLETIN = re.compile(r"^(\d{4})년\s*(\d{1,2})월\s*(\d{1,2})일.*주보")
 
+# 원곡 표시가 있는 제목은 커버곡
+COVER = re.compile(r"원곡|커버|cover", re.I)
+
 
 def day(y, m, d):
     return f"{int(y) % 100:02d}-{int(m):02d}-{int(d):02d}"
@@ -81,6 +84,8 @@ def merge(data, church, music):
         # 쇼츠는 목록에 넣지 않는다. 확인하지 못한 것은 다음 실행 때 다시 본다.
         if vid not in have and is_short(vid) is False:
             new.append({"id": vid, "title": re.sub(r"\s*#\S+", "", title).strip() or title})
+            if COVER.search(title):  # 커버곡만 '오늘의 음악'에 나온다
+                new[-1]["cover"] = True
             added.append(title)
     data["songs"] = new + data["songs"]
     return added
